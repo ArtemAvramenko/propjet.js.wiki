@@ -3,7 +3,6 @@ propjet.js provides fluent interface for declaring reactive properties.
 
 # Conventions:
 * `T`- type of property value
-* `TIn` - type of data source
 * `TPromise` - type of promise that returns a value. Can be any type with `then` method:
   * [ES6 Promise](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)
   * [JQueryPromise](https://api.jquery.com/promise/)
@@ -14,54 +13,54 @@ propjet.js provides fluent interface for declaring reactive properties.
 
 
 # Functions:
-```
+```Stylus
 propjet<T>()
 propjet<T>(object, propertyName)
 ```
   Starts a property declaration.
 
-***
-```
+___
+```Stylus
 from<TPromise>()
 ```
 Specifies that property is deferred. 
 
-***
-```
-require(...() => TIn)
+___
+```Stylus
+require(...() => any)
 ```
 Specifies data sources.
 
-***
-```
+___
+```Stylus
 default(() => T)
 ```
 Specifies a default value.
 Called when no value is set yet or some requirement is changed.
 It not used for regular properties with getter.
 
-***
-```
-get((...in) => T)
-get((...in) => TPromise)
+___
+```Stylus
+get((...sourceValues) => T)
+get((...sourceValues) => TPromise)
 ```
 Specifies a getter
 
-***
-```
+___
+```Stylus
 with((newValue, oldValue) => T)
 ```
 Specifies a filter. Called after getter and before setter.
 
-***
-```
+___
+```Stylus
 set(newValue => void)
-set((newValue, ...in) => TPromise)
+set((newValue, ...sourceValues) => TPromise)
 ```
 Specifies a setter.
 
-***
-```
-declare(isFunction: boolean)
+___
+```Stylus
+declare(isFunction)
 ```
 Declares a property or creates a getter/setter function.
